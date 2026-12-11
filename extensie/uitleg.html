@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla voorraad-alarm – uitleg</title>
+<link rel="stylesheet" href="stijl.css">
+<script src="thema.js"></script>
+<style>
+  /* alleen voor deze pagina */
+  main { max-width: 980px; }
+  .inhoud p { margin: 0 0 10px; }
+  .inhoud p:last-child { margin-bottom: 0; }
+  .inhoud ul { margin: 0 0 10px; padding-left: 20px; }
+  .inhoud li { margin: 3px 0; }
+  .inhoud h3 { font-size: 13.5px; margin: 16px 0 6px; }
+  .inhoud h3:first-child { margin-top: 0; }
+  .stappen { counter-reset: stap; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .stappen > li { counter-increment: stap; display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+  .stappen > li::before { content: counter(stap); width: 28px; height: 28px; border-radius: 50%; background: var(--rood); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .stappen b { display: block; margin-bottom: 3px; }
+  .winkels { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .winkel { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--lijn); background: var(--bg); color: var(--tekst); font-weight: 600; }
+  .winkel:hover { border-color: var(--tekst); text-decoration: none; }
+  .winkel small { display: block; font-weight: 400; color: var(--zacht); font-size: 11px; }
+  .winkel svg { width: 22px; height: 22px; flex: none; }
+  .topic { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+  .topic code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--grijs-zacht); padding: 6px 10px; border-radius: 6px; user-select: all; }
+  .topic .knop { padding: 6px 12px; font-size: 13px; }
+  #testUitslag { font-size: 12.5px; color: var(--zacht); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { white-space: normal; text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--lijn2); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--zacht); font-weight: 600; border-bottom-color: var(--lijn); }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { white-space: nowrap; }
+  td:last-child { min-width: 150px; }
+  .prio { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tabel-scroll { overflow-x: auto; }
+  .let-op { background: var(--geel-zacht); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+  .inhoudsopgave { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+  .badge-voorbeeld { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 4px; color: #fff; font-size: 11px; font-weight: 700; text-align: center; }
+  @media (max-width: 700px) { main { padding: 14px 16px 40px; } }
+</style>
+</head>
+<body>
+  <header><div class="rij">
+    <div><h1>Tesla voorraad-alarm <span>·</span> uitleg</h1><p id="samenvatting">Hoe de extensie werkt en hoe je de meldingen op je telefoon krijgt</p></div>
+    <div class="acties"><a href="overzicht.html">Overzicht</a><a href="geschiedenis.html">Geschiedenis</a><a href="meldingen.html">Meldingen</a><a class="hier" href="uitleg.html">Uitleg</a><div id="thema"></div></div>
+  </div></header>
+
+  <main>
+    <section class="kaart">
+      <div class="inhoud inhoudsopgave">
+        <a href="#start">Snel aan de slag</a><a href="#ntfy">Hoe werkt ntfy?</a><a href="#zoeken">Hoe zoekt de extensie?</a><a href="#soorten">Soorten meldingen</a><a href="#instellingen">Instellingen</a><a href="#paginas">De pagina's</a><a href="#problemen">Problemen oplossen</a>
+      </div>
+    </section>
+
+    <section class="kaart" id="start">
+      <div class="kop"><h2>Snel aan de slag</h2></div>
+      <div class="inhoud">
+        <ol class="stappen">
+          <li><div><b>Installeer de ntfy-app op je telefoon</b>
+            ntfy is een gratis app die pushmeldingen doorgeeft. Je hebt geen account nodig.
+            <div class="winkels">
+              <a class="winkel" href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.97.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.38-3.69zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.68-1.1 1.77-.96 2.81 1.01.08 2.05-.52 2.68-1.29z"/></svg>
+                <span>App Store<small>iPhone en iPad</small></span></a>
+              <a class="winkel" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l.1.1 9.9-9.9v-.2L3.7 2.1l-.1.1zm13.3 13.2-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1zm-.1.1L13.4 12 3.6 21.8c.4.4 1 .4 1.6.1l11.6-6.4M16.8 8.5 5.2 2c-.7-.4-1.2-.3-1.6.1l9.8 9.9 3.4-3.5z"/></svg>
+                <span>Google Play<small>Android</small></span></a>
+              <a class="winkel" href="https://f-droid.org/packages/io.heckel.ntfy/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3.5 5.6 1.9a.4.4 0 1 1 .6-.5l1.5 1.7A9 9 0 0 1 12 2c1.5 0 3 .4 4.3 1.1l1.5-1.7a.4.4 0 1 1 .6.5L17 3.5A8 8 0 0 1 20 9H4a8 8 0 0 1 3-5.5zM8.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm7 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM4 10h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9z"/></svg>
+                <span>F-Droid<small>Android, zonder Google</small></span></a>
+            </div></div></li>
+          <li><div><b>Abonneer je in de app op jouw topic</b>
+            Tik in de app op <b style="display:inline">+</b> en vul precies dit topic in (server: ntfy.sh, de standaard):
+            <div class="topic"><code id="topic">…</code><button class="knop tweede" id="kopieer" type="button">Kopiëren</button><a id="webLink" href="#" target="_blank" rel="noopener">of open het in je browser</a></div></div></li>
+          <li><div><b>Stuur een testmelding</b>
+            Komt deze binnen op je telefoon, dan werkt alles. Dezelfde knop staat ook in de popup.
+            <div class="topic"><button class="knop" id="test" type="button">Testmelding sturen</button><span id="testUitslag"></span></div></div></li>
+          <li><div><b>Stel in waar je naar zoekt</b>
+            Klik op het icoon van de extensie in Chrome en kies nieuw en/of occasions, uitvoering, kleur, interieur, velgen, bouwjaar en (voor occasions) km-stand en voorwaarde. Wijzigingen worden direct opgeslagen.</div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="kaart" id="ntfy">
+      <div class="kop"><h2>Hoe werkt ntfy?</h2></div>
+      <div class="inhoud">
+        <p>De extensie verstuurt elke melding naar <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy.sh</a>, een gratis berichtendienst. Elke telefoon, tablet of browser die op hetzelfde <b>topic</b> is geabonneerd, krijgt de melding direct als pushbericht. Een topic is dus een soort kanaal; je kunt je op meerdere apparaten tegelijk abonneren.</p>
+        <ul>
+          <li><b>Geen account, wel geheim houden.</b> Iedereen die de naam van je topic kent, kan je meldingen lezen en er zelf berichten op zetten. Kies daarom een naam die niet te raden is (zoals nu, met willekeurige tekens erin) en deel hem niet. Een ander topic kies je onderaan de popup; abonneer je dan in de app opnieuw.</li>
+          <li><b>Klikken opent de auto.</b> Bij een melding over een auto opent een tik op de melding meteen de bestelpagina op tesla.com.</li>
+          <li><b>Prioriteit.</b> Elke melding heeft een prioriteit (zie de tabel hieronder). In de ntfy-app kun je per prioriteit kiezen hoe hard je telefoon waarschuwt; nieuwe treffers zijn "hoog", overzichten "laag" en dus stil.</li>
+          <li><b>ntfy bewaart berichten ongeveer 12 uur.</b> Stond je telefoon uit, dan komen gemiste meldingen binnen zodra hij weer verbinding heeft. De extensie houdt daarnaast zelf de laatste 1000 meldingen bij op de pagina <a href="meldingen.html">Meldingen</a>.</li>
+          <li><b>Even geen meldingen?</b> Kies in de popup bij "Pushmeldingen" voor 1 uur, 4 uur, tot morgen 07:00 of helemaal uit. De extensie blijft gewoon zoeken; alleen de pushes stoppen. Wat ze in die tijd vindt, staat op de pagina <a href="meldingen.html">Meldingen</a> als "niet verstuurd", en daarover krijg je na de pauze niet alsnog een melding. De testmelding gaat altijd door. Het icoon heeft dan een grijze badge.</li>
+          <li><b>iPhone:</b> sta meldingen voor ntfy toe bij Instellingen › Meldingen › ntfy, en zet eventueel "Tijdgevoelig" aan zodat een focusmodus ze niet tegenhoudt.</li>
+          <li><b>Android:</b> zet batterijoptimalisatie voor ntfy uit, anders kan Android de app in slaap brengen en komen meldingen te laat binnen.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="kaart" id="zoeken">
+      <div class="kop"><h2>Hoe zoekt de extensie?</h2></div>
+      <div class="inhoud">
+        <p>De extensie bekijkt zelf de voorraad van Tesla Nederland (Model Y, nieuw en/of occasions) en vergelijkt elke auto met je instellingen. Er draait niets in de cloud: <b>Chrome moet open zijn en je computer wakker</b>. Slaapt je Mac, dan wordt er niet gezocht; bij het wakker worden volgt meteen weer een check.</p>
+        <ul>
+          <li><b>Willekeurig ritme.</b> De tijd tussen twee checks is steeds anders, ergens tussen de grenzen die je in de popup instelt (<span id="ritme">bijvoorbeeld 5 tot 15 minuten</span>). Een vast ritme valt bij Tesla eerder op.</li>
+          <li><b>'s Nachts stil.</b> Met "Stil tussen 00:00 en 06:00" wordt er 's nachts niet gezocht en krijg je dus ook geen meldingen.</li>
+          <li><b>Blokkade door Tesla.</b> Weigert Tesla de toegang, dan pauzeert de extensie: eerst 30 minuten, daarna 1, 2 en maximaal 4 uur. Daarna zoekt ze 24 uur lang rustiger (standaard niet vaker dan eens per 20 minuten). Je krijgt hiervan een melding.</li>
+          <li><b>Via een tabblad.</b> Lukt het ophalen niet direct, dan opent de extensie kort een tabblad van tesla.com op de achtergrond en sluit dat daarna weer.</li>
+          <li><b>Nooit dubbel.</b> Voor elke auto krijg je één melding. Een nieuwe melding volgt alleen als de prijs daalt of als de auto na een tijd weg weer terugkomt.</li>
+        </ul>
+        <p class="uitleg">Het icoon van de extensie laat de stand zien: <span class="badge-voorbeeld" style="background:#1a7f37">2</span> aantal treffers · <span class="badge-voorbeeld" style="background:#d97706">20m</span> rustiger zoeken na een blokkade · <span class="badge-voorbeeld" style="background:#6b7280">uit</span> pushmeldingen gepauzeerd of uit · <span class="badge-voorbeeld" style="background:#b00020">⏸</span> pauze na een blokkade · <span class="badge-voorbeeld" style="background:#b00020">!</span> de laatste check is mislukt.</p>
+      </div>
+    </section>
+
+    <section class="kaart" id="soorten">
+      <div class="kop"><h2>Soorten meldingen</h2><span class="uitleg">aan en uit te zetten in de popup, onder "Overig"</span></div>
+      <div class="inhoud tabel-scroll">
+        <table>
+          <thead><tr><th>Melding</th><th>Wanneer</th><th>Prioriteit</th><th>Instelling</th></tr></thead>
+          <tbody>
+            <tr><td><b>Nieuwe auto</b></td><td>Een auto die aan al je eisen voldoet verschijnt op tesla.com.</td><td class="prio">hoog</td><td>altijd aan</td></tr>
+            <tr><td><b>Bijna-treffer</b></td><td>Een auto die alleen afvalt op de trekhaak, of op een km-stand tot 15% boven je grens.</td><td class="prio">hoog</td><td>Ook bijna-treffers melden</td></tr>
+            <tr><td><b>Prijsverlaging</b></td><td>Een gemelde auto wordt minstens € 100 goedkoper.</td><td class="prio">hoog</td><td>Ook prijsverlagingen melden</td></tr>
+            <tr><td><b>Weer beschikbaar</b></td><td>Een gemelde auto was minstens 6 uur weg en staat weer online.</td><td class="prio">hoog</td><td>altijd aan</td></tr>
+            <tr><td><b>Verdwenen</b></td><td>Een auto waarover je een melding kreeg, staat 2 checks op rij niet meer online (meestal verkocht of gereserveerd).</td><td class="prio">normaal</td><td>Ook verdwenen treffers melden</td></tr>
+            <tr><td><b>Aanbod gewijzigd</b></td><td>Er komt een Model Y bij of er verdwijnt er een, ook buiten je filters. Auto's die al een eigen melding kregen staan er niet nog eens in.</td><td class="prio">laag</td><td>Elke wijziging in het aanbod melden</td></tr>
+            <tr><td><b>Dagoverzicht</b></td><td>Eén keer per dag, op het gekozen uur: alles wat erbij kwam en verdween, en hoeveel auto's er nu online staan. ★ = binnen je filters.</td><td class="prio">laag</td><td>Dagoverzicht om …</td></tr>
+            <tr><td><b>Systeem</b></td><td>Storing (3 checks op rij mislukt), blokkade door Tesla, weer in orde, of een testmelding.</td><td class="prio">normaal</td><td>altijd aan</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="kaart" id="instellingen">
+      <div class="kop"><h2>Instellingen</h2></div>
+      <div class="inhoud">
+        <ul>
+          <li><b>Nieuw / Occasions</b>: in welke voorraad gezocht wordt. Nieuwe auto's met een paar duizend km zijn demo-auto's; die horen bij "nieuw".</li>
+          <li><b>Uitvoering, kleur, interieur, velgen</b>: een auto moet bij álle gekozen eisen passen. Let op: "Premium Long Range achterwielaandrijving" is een Long Range RWD, geen AWD.</li>
+          <li><b>Bouwjaar</b>: voor nieuw een ondergrens, voor occasions een van–t/m. Staat "occasions van" op een recent jaar, dan vallen vrijwel alle occasions af.</li>
+          <li><b>Km-stand en voorwaarde</b> gelden alleen voor occasions. Voorwaarde is wat Tesla op de advertentie toont (geen schade, schadeherstel in verleden, eerder gerepareerd).</li>
+          <li><b>Alleen met trekhaak</b>: auto's zonder trekhaak vallen af, of worden een bijna-treffer als die meldingen aan staan.</li>
+          <li><b>Zoeken na … tot … min</b> en <b>na blokkade 24 u lang min. …</b>: het ritme van de checks. Vaker dan gemiddeld eens per 5 minuten vergroot de kans op een blokkade.</li>
+          <li><b>ntfy-topic</b>: het kanaal waarop de meldingen binnenkomen; moet gelijk zijn aan het topic in de app.</li>
+        </ul>
+        <p>Een auto die aan al je eisen voldoet heet een <b>treffer</b>; op de geschiedenispagina krijgt hij een <b>★ voorkeur</b>. Waarom een auto afvalt, zie je op het overzicht in de kolom "valt af op" en op de geschiedenispagina als je met de muis over de naam gaat.</p>
+      </div>
+    </section>
+
+    <section class="kaart" id="paginas">
+      <div class="kop"><h2>De pagina's</h2></div>
+      <div class="inhoud">
+        <ul>
+          <li><a href="overzicht.html"><b>Overzicht</b></a>: alle Model Y's die nu online staan, met treffers en bijna-treffers bovenaan. Auto's die vandaag zijn toegevoegd zijn groen gemarkeerd. Kolommen kun je verbergen en filteren.</li>
+          <li><a href="geschiedenis.html"><b>Geschiedenis</b></a>: elke auto die de extensie ooit zag (2 jaar bewaard), hoe lang hij online stond, prijswijzigingen en hoe snel bepaalde uitvoeringen of kleuren verdwijnen.</li>
+          <li><a href="meldingen.html"><b>Meldingen</b></a>: alle verstuurde pushes, per dag, met filters op soort en periode.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="kaart" id="problemen">
+      <div class="kop"><h2>Problemen oplossen</h2></div>
+      <div class="inhoud">
+        <h3>Ik krijg geen meldingen</h3>
+        <ul>
+          <li>Stuur een testmelding (stap 3 hierboven). Komt die niet binnen, controleer dan of het topic in de app precies gelijk is, inclusief streepjes, en of meldingen voor ntfy aan staan op je telefoon.</li>
+          <li>Komt de testmelding wel binnen, dan is er waarschijnlijk gewoon geen auto die aan je eisen voldoet. Kijk in het <a href="overzicht.html">overzicht</a> waarop de auto's afvallen.</li>
+          <li>Kijk in de popup wanneer de laatste check was. Is dat lang geleden, dan stond Chrome dicht of sliep je computer.</li>
+        </ul>
+        <h3>Een auto die ik zocht kreeg geen melding</h3>
+        <ul>
+          <li>Zoek hem op in de <a href="geschiedenis.html">geschiedenis</a> en ga met de muis over de naam: daar staat waarom hij geen voorkeur is.</li>
+          <li>Auto's die korter online staan dan de tijd tussen twee checks kan de extensie missen. Een korter ritme helpt, maar vergroot de kans op een blokkade.</li>
+        </ul>
+        <h3>Na een update</h3>
+        <ul>
+          <li>Herlaad de extensie via <code>chrome://extensions</code> (pijltje bij Tesla voorraad-alarm) en ververs open pagina's van de extensie.</li>
+        </ul>
+        <p class="let-op">De extensie leest alleen de openbare voorraadpagina's van tesla.com. Ze bestelt of reserveert niets; dat doe je altijd zelf via de link in de melding.</p>
+      </div>
+    </section>
+
+    <footer><p id="versie"></p></footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="uitleg.js"></script>
+</body>
+</html>

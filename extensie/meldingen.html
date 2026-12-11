@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla voorraad-alarm – meldingen</title>
+<link rel="stylesheet" href="stijl.css">
+<script src="thema.js"></script>
+<style>
+  /* alleen voor deze pagina */
+  .filters { padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 16px; }
+  .filters .zoek { margin-left: auto; min-width: 220px; padding: 6px 10px; border: 1px solid var(--lijn); border-radius: 8px; background: var(--bg); }
+  .seg button .n { color: var(--zacht); font-size: 11px; margin-left: 3px; font-weight: 400; }
+
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--zacht); font-size: 11px; font-family: inherit; }
+  .legenda { display: flex; gap: 14px; font-size: 12px; color: var(--zacht); flex-wrap: wrap; }
+  .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  .dag { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--zacht); font-weight: 600; padding: 14px 0 6px; border-bottom: 1px solid var(--lijn); display: flex; justify-content: space-between; }
+  .dag:first-child { padding-top: 0; }
+  .melding { display: grid; grid-template-columns: 30px 46px 1fr auto; gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--lijn2); }
+  .melding:last-child { border-bottom: 0; }
+  .melding .tijd { font-variant-numeric: tabular-nums; color: var(--zacht); font-size: 13px; padding-top: 3px; }
+  .melding .titel { font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .melding .tekst { color: var(--zacht); font-size: 12.5px; white-space: pre-line; margin-top: 3px; max-height: 3.2em; overflow: hidden; cursor: pointer; }
+  .melding .tekst.open { max-height: none; }
+  .melding .rechts { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-top: 2px; }
+  .melding .prio { font-size: 11px; color: var(--zacht); }
+  .melding.systeem .titel { font-weight: 500; }
+  a.ga { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px; color: var(--zacht); border: 1px solid var(--lijn); background: var(--kaart); }
+  a.ga:hover { color: #fff; background: var(--rood); border-color: var(--rood); text-decoration: none; }
+  .geenlink { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; color: var(--zacht); opacity: .5; font-size: 14px; }
+  .status.blauw { color: var(--blauw); background: color-mix(in srgb, var(--blauw) 14%, transparent); }
+  .bron { font-size: 10.5px; color: var(--zacht); border: 1px solid var(--lijn); border-radius: 4px; padding: 0 5px; }
+  .meer { display: block; margin: 12px auto 0; }
+  @media (max-width: 700px) { .melding { grid-template-columns: 30px 40px 1fr; } .melding .rechts { display: none; } .filters .zoek { margin-left: 0; width: 100%; } }
+</style>
+</head>
+<body>
+  <header><div class="rij">
+    <div><h1>Tesla voorraad-alarm <span>·</span> meldingen</h1><p id="samenvatting">Laden…</p></div>
+    <div class="acties"><a href="overzicht.html">Overzicht</a><a href="geschiedenis.html">Geschiedenis</a><a class="hier" href="meldingen.html">Meldingen</a><a href="uitleg.html">Uitleg</a><div id="thema"></div></div>
+  </div></header>
+
+  <main>
+    <div class="tegels" id="tegels"></div>
+
+    <section class="kaart">
+      <div class="kop"><h2>Meldingen per dag</h2><div class="legenda" id="legenda"></div></div>
+      <div class="inhoud" id="perDag"></div>
+    </section>
+
+    <div class="kaart filters">
+      <div class="seg" id="soort"></div>
+      <div class="seg" id="periode"></div>
+      <input class="zoek" id="zoek" type="search" placeholder="Zoek op kleur, uitvoering, VIN…" spellcheck="false">
+    </div>
+
+    <section class="kaart">
+      <div class="kop"><h2>Verstuurde meldingen</h2><span class="uitleg" id="tel"></span></div>
+      <div class="inhoud" id="lijst"></div>
+    </section>
+
+    <footer>
+      <p>De extensie houdt de laatste 1000 meldingen bij die ze zelf verstuurt. Daarnaast haalt deze pagina op wat ntfy.sh nog bewaart (ongeveer de laatste 12 uur) en onthoudt dat. Zo zie je ook de meldingen van de cloud-routine (gemarkeerd met "ntfy"). Oudere meldingen van vóór versie 5.7 zijn niet meer terug te halen.</p>
+      <p>Klik op de tekst van een melding om alles te zien.</p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="meldingen.js"></script>
+</body>
+</html>

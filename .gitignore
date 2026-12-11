@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# lokale hulpmappen
+.claude/
+oud/
+node_modules/
+*.zip

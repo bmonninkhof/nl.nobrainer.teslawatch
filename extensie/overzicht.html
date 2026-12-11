@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla voorraad-alarm – overzicht</title>
+<link rel="stylesheet" href="stijl.css">
+<script src="thema.js"></script>
+<style>
+  /* alleen voor deze pagina */
+  header p.waarschuwing { color: var(--kop-waarschuwing); }
+  .balk { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 18px; margin-bottom: 16px; }
+  .balk .uitleg { margin-left: auto; }
+  table { min-width: 1000px; }
+  td { vertical-align: middle; }
+  td.wrap { white-space: normal; min-width: 120px; }
+  td.reden { color: var(--zacht); }
+  th:first-child, td:first-child { padding-left: 10px; }
+  tr.vandaag td { background: var(--groen-zacht); }
+  tr.vandaag td:first-child { box-shadow: inset 4px 0 0 var(--groen); }
+  tbody tr.vandaag:hover td { background: color-mix(in srgb, var(--groen) 22%, var(--kaart)); }
+  .redenen { display: flex; flex-wrap: wrap; gap: 3px; max-width: 200px; }
+  .reden { font-size: 11.5px; line-height: 16px; padding: 1px 7px; border-radius: 999px; background: var(--grijs-zacht); color: var(--zacht); white-space: nowrap; }
+  .kolomknop { margin-left: 10px; padding: 2px 8px; font-size: 12px; line-height: 18px; }
+  .tel { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px; }
+  .tel { color: var(--zacht); font-size: 13px; margin: 0; min-height: 18px; }
+  .tel a { margin-left: 4px; }
+  th.ga, td.ga { width: 34px; padding-right: 4px; }
+  td.ga a { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px; color: var(--zacht); border: 1px solid var(--lijn); background: var(--kaart); }
+  td.ga a:hover { color: #fff; background: var(--rood); border-color: var(--rood); text-decoration: none; }
+  .kopnaam { cursor: pointer; }
+  .kopnaam:hover { color: var(--tekst); }
+  .filterknop { margin-left: 4px; padding: 0 5px; font-size: 11px; line-height: 16px; border: 1px solid var(--lijn); border-radius: 4px; background: var(--kaart); color: var(--zacht); font-weight: 400; vertical-align: 1px; cursor: pointer; }
+  .filterknop:hover { border-color: var(--zacht); color: var(--tekst); }
+  .filterknop.actief { background: var(--rood); border-color: var(--rood); color: #fff; }
+
+  /* filtermenu zoals in Excel */
+  .menu { position: absolute; z-index: 10; width: 270px; background: var(--kaart); color: var(--tekst); border: 1px solid var(--lijn); border-radius: 10px; box-shadow: var(--menu-schaduw); padding: 6px; font-size: 13px; text-transform: none; letter-spacing: 0; }
+  .menuregel { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--tekst); padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+  .menuregel:hover { background: var(--lijn2); }
+  .menu hr { border: 0; border-top: 1px solid var(--lijn); margin: 5px 0; }
+  .menu .bereik { display: flex; align-items: center; gap: 4px; padding: 2px 4px 6px; }
+  .menu input[type=number], .menu .zoek { background: var(--bg); border: 1px solid var(--lijn); border-radius: 6px; padding: 5px 7px; }
+  .menu .bereik input { width: 100%; min-width: 0; }
+  .menu .zoek { width: 100%; margin: 2px 0 6px; }
+  .menu .waarden { max-height: 240px; overflow-y: auto; border: 1px solid var(--lijn); border-radius: 6px; padding: 4px 6px; }
+  .menu .waarden label { display: flex; align-items: center; gap: 6px; padding: 2px 0; cursor: pointer; white-space: nowrap; }
+  .menu .alles { font-weight: 600; }
+  .menu .aantal { margin-left: auto; color: var(--zacht); font-size: 12px; }
+  .menu .onder { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+  .menu .onder button { padding: 6px 12px; border: 0; border-radius: 6px; background: var(--rood); color: #fff; font-weight: 600; cursor: pointer; }
+  .menu .onder .tweede { background: var(--grijs-zacht); color: var(--tekst); }
+</style>
+</head>
+<body>
+  <header><div class="rij">
+    <div><h1>Tesla voorraad-alarm <span>·</span> overzicht</h1><p id="samenvatting">Laden…</p></div>
+    <div class="acties"><a class="hier" href="overzicht.html">Overzicht</a><a href="geschiedenis.html">Geschiedenis</a><a href="meldingen.html">Meldingen</a><a href="uitleg.html">Uitleg</a><div id="thema"></div></div>
+  </div></header>
+
+  <main>
+    <div class="tegels" id="tegels"></div>
+
+    <div class="kaart balk">
+      <button class="knop" id="nu">Nu checken</button>
+      <span class="schakel" style="cursor:default">Toegevoegd <span class="seg" id="toegevoegd"></span></span>
+      <label class="schakel"><input type="checkbox" id="alleenOcc"> Alleen occasions</label>
+      <span class="uitleg">Klik op een kolomnaam om te sorteren, of op ▾ om te filteren zoals in Excel.</span>
+    </div>
+
+    <section class="kaart">
+      <div class="kop"><h2 id="kopTreffers">Treffers binnen je filters</h2><p class="tel" id="telTreffers"></p></div>
+      <div class="inhoud tabel" id="treffers" data-tabel="treffers"></div>
+    </section>
+
+    <section class="kaart">
+      <div class="kop"><h2 id="kopRest">Niet gemeld: valt buiten je filters</h2><p class="tel" id="telRest"></p></div>
+      <div class="inhoud"><p class="uitleg" style="margin:0 0 6px">De kolom "Valt af op" toont op welk filter een auto afvalt. Zo kun je nagaan of een auto terecht niet gemeld is. Groen = vandaag toegevoegd.</p><div class="tabel" id="rest" data-tabel="rest"></div></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="overzicht.js"></script>
+</body>
+</html>

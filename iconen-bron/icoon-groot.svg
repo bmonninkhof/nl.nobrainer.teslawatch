@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0141e"/><stop offset="1" stop-color="#a80000"/></linearGradient></defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#g)"/>
+  <!-- auto (crossover, zijaanzicht) -->
+  <path fill="#fff" d="M14 92 V80 Q14 72 24 70 L40 67 Q52 52 66 50 H84 Q96 51 104 64 L110 67 Q116 70 116 78 V92 Z"/>
+  <path fill="#c00000" d="M46 67 Q55 57 64 56 V67 Z M70 56 H83 Q92 57 97 67 H70 Z"/>
+  <circle cx="38" cy="92" r="13" fill="#b80000"/><circle cx="38" cy="92" r="9" fill="#fff"/><circle cx="38" cy="92" r="3.5" fill="#b80000"/>
+  <circle cx="92" cy="92" r="13" fill="#b80000"/><circle cx="92" cy="92" r="9" fill="#fff"/><circle cx="92" cy="92" r="3.5" fill="#b80000"/>
+  <!-- meldingsbelletje -->
+  <circle cx="98" cy="30" r="20" fill="#fff"/>
+  <path fill="#c00000" d="M98 17 Q89 17 89 28 V34 L86 38 H110 L107 34 V28 Q107 17 98 17 Z"/>
+  <circle cx="98" cy="41" r="3.2" fill="#c00000"/>
+</svg>

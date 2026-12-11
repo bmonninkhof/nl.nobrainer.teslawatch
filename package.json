@@ -1,0 +1,10 @@
+{
+  "name": "nl.nobrainer.teslawatch",
+  "version": "5.16.0",
+  "description": "Chrome-extensie die de Tesla-voorraad in Nederland (Model Y, nieuw en occasions) in de gaten houdt en een pushmelding via ntfy stuurt zodra er een auto binnenkomt die aan jouw eisen voldoet.",
+  "private": true,
+  "scripts": {
+    "test": "node tests/alles.js"
+  },
+  "license": "MIT"
+}

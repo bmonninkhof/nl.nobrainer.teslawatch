@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px/1.4 system-ui, sans-serif; width: 590px; margin: 0; padding: 10px 14px; color: #111; }
+  h1 { font-size: 15px; margin: 0 0 2px; display: flex; align-items: center; gap: 10px; height: 22px; }
+  #veilig { font-size: 11px; font-weight: 600; color: #8a4b00; background: #ffe8c2; border: 1px solid #f0b357; border-radius: 10px; padding: 1px 8px; cursor: help; }
+  #veilig:empty { display: none; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #666; margin: 6px 0 2px; }
+  label { display: flex; align-items: center; gap: 6px; padding: 1px 0; cursor: pointer; }
+  .rij { display: flex; align-items: center; gap: 6px; }
+  input[type=number] { width: 58px; }
+  input[type=text] { width: 100%; box-sizing: border-box; padding: 4px 6px; font: 12px ui-monospace, monospace; }
+  input.fout { outline: 2px solid #b00020; }
+  .klein { font-size: 11px; color: #666; }
+  button.tweede { margin-top: 6px; background: #555; }
+  button { margin-top: 8px; width: 100%; padding: 7px; border: 0; border-radius: 6px; background: #cc0000; color: #fff; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; }
+  .knoppen { display: flex; gap: 6px; }
+  .knoppen button { margin-top: 8px; }
+  #status { min-height: 90px; box-sizing: border-box; margin-top: 10px; padding: 8px; background: #f3f3f3; border-radius: 6px; white-space: pre-line; font-size: 12px; }
+  #opgeslagen { color: #1a7f37; font-size: 11px; min-height: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 12px; }
+  .links a { color: #555; white-space: nowrap; }
+  .links a + a { padding-left: 12px; border-left: 1px solid #ccc; }
+  /* Als instellingenpagina in een tabblad: gecentreerd en zonder "in tabblad"-knop */
+  @media (min-width: 700px) { body { margin: 40px auto; font-size: 14px; } #inTab { display: none; } }
+  .twee { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; align-items: start; }
+  .kolommen { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+  .kolommen.drie { grid-template-columns: 1fr 1fr 1fr; }
+  .rij + .rij { margin-top: 3px; }
+  #velgen { gap: 10px; }
+</style>
+</head>
+<body>
+  <h1>Tesla voorraad-alarm <span id="veilig" title="Tesla heeft de toegang geweigerd. Om een nieuwe blokkade te voorkomen zoekt de extensie 24 uur lang minder vaak (instelbaar onder Overig)."></span></h1>
+  <div id="opgeslagen"></div>
+  <div class="twee">
+  <div>
+  <h2>Zoeken in</h2>
+  <div class="kolommen">
+    <label><input type="checkbox" id="zoekNieuw"> Nieuw</label>
+    <label><input type="checkbox" id="zoekOccasion"> Occasions</label>
+  </div>
+  <h2>Kleuren</h2>
+  <div id="kleuren" class="kolommen"></div>
+  <h2>Uitvoeringen</h2>
+  <div id="uitvoeringen" class="kolommen"></div>
+  <h2>Opties</h2>
+  <div class="rij">Velgen <span id="velgen" class="rij"></span></div>
+  <label><input type="checkbox" id="trekhaak"> Alleen met trekhaak</label>
+  <label title="Ook melden als alleen de trekhaak ontbreekt of de km-stand tot 15% boven je limiet ligt"><input type="checkbox" id="bijnaTreffers"> Ook bijna-treffers melden</label>
+  <h2>Voorwaarde occasions</h2>
+  <div id="voorwaarden"></div>
+  </div>
+  <div>
+  <h2>Interieur</h2>
+  <div id="interieur" class="kolommen drie"></div>
+  <h2>Bouwjaar</h2>
+  <div class="rij">Nieuw vanaf <input type="number" id="minJaar" min="2020" max="2035"></div>
+  <div class="rij">Occasions van <input type="number" id="occJaarVan" min="2019" max="2035"> t/m <input type="number" id="occJaarTot" min="2019" max="2035"></div>
+  <h2>Km-stand</h2>
+  <div class="rij">Occasions t/m <input type="number" id="occMaxKm" min="0" step="5000" placeholder="geen" style="width:80px"> km</div>
+  <h2>Overig</h2>
+  <div class="rij">Zoeken na <input type="number" id="intervalVan" min="1" max="240" style="width:46px"> tot <input type="number" id="intervalTot" min="1" max="240" style="width:46px"> min</div>
+  <div class="rij" title="Weigert Tesla de toegang, dan pauzeert de extensie eerst (30 min tot 4 uur) en zoekt daarna 24 uur lang niet vaker dan dit. 0 = uit.">Na blokkade 24 u lang min. <input type="number" id="veiligMin" min="0" max="240" style="width:46px"> min</div>
+  <label><input type="checkbox" id="stilNacht"> Stil tussen 00:00 en 06:00</label>
+  <label><input type="checkbox" id="prijsdaling"> Ook prijsverlagingen melden</label>
+  <label title="Push als een auto waarvoor je een melding kreeg 2 checks op rij niet meer op tesla.com staat"><input type="checkbox" id="wegMelden"> Ook verdwenen treffers melden</label>
+  <label title="Lage-prioriteitspush zodra er een Model Y bijkomt of verdwijnt, ook buiten je filters. Auto's die al een eigen melding kregen staan er niet nog eens in."><input type="checkbox" id="aanbodMelden"> Elke wijziging in het aanbod melden</label>
+  <div class="rij" title="Eén push per dag met alle auto's die erbij kwamen en verdwenen, en hoeveel er nu online staan"><label><input type="checkbox" id="dagOverzicht"> Dagoverzicht om</label><select id="dagOverzichtUur"></select></div>
+  <h2>ntfy-topic</h2>
+  <div class="rij" style="margin-bottom:4px" title="Zoeken gaat gewoon door; alleen de pushes naar je telefoon stoppen. Wat in de pauze gevonden wordt, zie je op de pagina Meldingen en krijg je daarna niet alsnog.">Pushmeldingen <select id="pushPauze" style="max-width:170px">
+    <option value="aan">aan</option><option value="1">1 uur pauze</option><option value="4">4 uur pauze</option><option value="morgen">pauze tot morgen 7:00</option><option value="uit">uit</option>
+  </select><span id="pauzeInfo"></span></div>
+  <input type="text" id="topic" spellcheck="false" autocomplete="off" title="Letters, cijfers, - en _ (max. 64). Abonneer je in de ntfy-app op hetzelfde topic.">
+  <div class="knoppen"><button id="nu">Nu checken</button><button id="test" class="tweede">Testmelding</button></div>
+  <div id="status">Laden…</div>
+  <div class="links"><a href="#" id="overzicht">Overzicht</a><a href="#" id="geschiedenis">Geschiedenis</a><a href="#" id="meldingen">Meldingen</a><a href="#" id="uitleg">Uitleg</a><a href="#" id="inTab">In tabblad</a></div>
+  </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

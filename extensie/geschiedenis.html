@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla voorraad-alarm – geschiedenis</title>
+<link rel="stylesheet" href="stijl.css">
+<script src="thema.js"></script>
+<style>
+  /* alleen voor deze pagina */
+  .filters { padding: 12px 18px; display: grid; gap: 10px; margin-bottom: 16px; }
+  .frij { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+  .fgroep { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .flabel { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--zacht); margin-right: 2px; min-width: 74px; }
+  .frij > .flabel + .fgroep { flex: 1; min-width: 0; }
+  .chip.voorkeur.aan { border-color: var(--oranje); background: var(--oranje-zacht); }
+  .wis { border: 0; background: none; color: var(--blauw); font-size: 12.5px; cursor: pointer; padding: 0; }
+
+  .grafieken { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; margin-bottom: 16px; }
+  .grafieken section.kaart { margin: 0; }
+  @media (max-width: 1000px) { .grafieken { grid-template-columns: 1fr; } }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--zacht); font-size: 11px; font-family: inherit; }
+  .legenda { display: flex; gap: 14px; font-size: 12px; color: var(--zacht); flex-wrap: wrap; }
+  .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  th { cursor: pointer; }
+  th:hover { color: var(--tekst); }
+  .balkje { display: inline-block; height: 8px; background: var(--rood); border-radius: 4px; vertical-align: middle; margin-left: 8px; opacity: .85; }
+  .pct { display: inline-flex; align-items: center; gap: 6px; }
+  .pct .bak { width: 46px; height: 6px; background: var(--grijs-zacht); border-radius: 3px; overflow: hidden; }
+  .pct .bak i { display: block; height: 100%; background: var(--rood); }
+
+  .auto, .as { display: grid; grid-template-columns: 30px minmax(250px, 1.3fr) 2.2fr 130px 120px; gap: 14px; align-items: center; }
+  .auto { padding: 9px 0; border-bottom: 1px solid var(--lijn2); }
+  .auto:last-child { border-bottom: 0; }
+  .auto .naam { display: flex; gap: 10px; align-items: center; min-width: 0; }
+  .auto .naam .swatch { width: 18px; height: 18px; }
+  .auto .t1 { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .auto .t2 { color: var(--zacht); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .baan { position: relative; height: 22px; border-radius: 4px; background: linear-gradient(90deg, var(--lijn2) 1px, transparent 1px) 0 0 / calc(100% / 14) 100%, var(--grijs-zacht); opacity: .95; }
+  .baan .stuk { position: absolute; top: 5px; height: 12px; border-radius: 6px; min-width: 6px; }
+  .stuk.online { background: var(--groen); }
+  .stuk.weg { background: var(--oranje); }
+  .stuk.verdwenen { background: var(--rood); opacity: .8; }
+  .stuk.voor { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .duur { font-size: 12px; color: var(--zacht); margin-top: 2px; }
+  .prijs { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .prijs .oud { display: block; font-weight: 400; font-size: 11.5px; color: var(--groen); }
+  a.ga { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px; color: var(--zacht); border: 1px solid var(--lijn); background: var(--kaart); }
+  a.ga:hover { color: #fff; background: var(--rood); border-color: var(--rood); text-decoration: none; }
+  .as { font-size: 11px; color: var(--zacht); padding-bottom: 4px; border-bottom: 1px solid var(--lijn); }
+  .as .dagen { display: flex; justify-content: space-between; }
+  @media (max-width: 900px) {
+    .auto, .as { grid-template-columns: 30px 1fr 120px; }
+    .auto .baan, .as .dagen, .auto .prijs, .as span:nth-child(5) { display: none; }
+  }
+  .meer { display: block; margin: 10px auto 0; }
+</style>
+</head>
+<body>
+  <header><div class="rij">
+    <div><h1>Tesla voorraad-alarm <span>·</span> geschiedenis</h1><p id="samenvatting">Laden…</p></div>
+    <div class="acties"><a href="overzicht.html">Overzicht</a><a class="hier" href="geschiedenis.html">Geschiedenis</a><a href="meldingen.html">Meldingen</a><a href="uitleg.html">Uitleg</a><div id="thema"></div></div>
+  </div></header>
+
+  <main>
+    <div class="kaart filters" id="filters"></div>
+
+    <div class="tegels" id="tegels"></div>
+
+    <div class="grafieken">
+      <section class="kaart">
+        <div class="kop"><h2>Aanbod per dag</h2><div class="legenda"><span><i style="background:var(--groen)"></i>binnengekomen</span><span><i style="background:var(--rood)"></i>van de site</span><span><i style="background:var(--tekst);height:3px;vertical-align:3px"></i>online aan einde van de dag</span></div></div>
+        <div class="inhoud" id="perDag"></div>
+      </section>
+      <section class="kaart">
+        <div class="kop"><h2>Hoe lang stonden ze online?</h2><span class="uitleg">verdwenen auto's</span></div>
+        <div class="inhoud" id="verdeling"></div>
+      </section>
+    </div>
+
+    <section class="kaart">
+      <div class="kop"><h2>Hoe snel verdwijnen ze, per
+        <select id="groep">
+          <option value="uitvoering">uitvoering</option>
+          <option value="aandrijving">aandrijving</option>
+          <option value="kleur">kleur</option>
+          <option value="jaar">bouwjaar</option>
+          <option value="kmKlasse">km-stand</option>
+          <option value="prijsKlasse">prijs (bij binnenkomst)</option>
+          <option value="voorwaarde">voorwaarde</option>
+          <option value="trekhaak">trekhaak</option>
+          <option value="interieur">interieur</option>
+          <option value="soortNaam">nieuw / occasion</option>
+        </select></h2><span class="uitleg">Klik op een kolomkop om te sorteren</span></div>
+      <div class="inhoud tabel" id="analyse"></div>
+    </section>
+
+    <section class="kaart">
+      <div class="kop"><h2>Tijdlijn per auto</h2>
+        <div class="legenda"><span><i style="background:var(--groen)"></i>online</span><span><i style="background:var(--oranje)"></i>net weg (minder dan 6 uur geleden)</span><span><i style="background:var(--rood)"></i>verdwenen</span></div></div>
+      <div class="inhoud" id="tijdlijn"></div>
+    </section>
+
+    <footer>
+      <p>"Verdwenen" betekent: minstens 6 uur niet meer op tesla.com te zien. Meestal is de auto dan verkocht of gereserveerd, maar Tesla kan een auto ook om andere redenen offline halen. Auto's die korter dan 6 uur weg zijn heten "net weg" en tellen nog niet mee in de tijden. Bij elke auto staat hoe lang hij online stond en sinds wanneer hij weg is; ga met de muis over de status voor de precieze tijden.</p>
+      <p>Auto's die er al stonden toen de geschiedenis begon, tellen niet mee in de tijden, omdat hun begin onbekend is. "Binnen 24 uur / 7 dagen weg" telt alleen auto's die al minstens zo lang geleden binnenkwamen.</p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="geschiedenis.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Tesla voorraad-alarm",
+  "version": "5.16",
+  "description": "Houdt de Tesla-voorraad in Nederland (Model Y, nieuw en occasions) in de gaten en stuurt een ntfy-push bij een auto die aan jouw eisen voldoet.",
+  "permissions": ["alarms", "storage", "scripting"],
+  "host_permissions": ["https://www.tesla.com/*", "https://ntfy.sh/*"],
+  "options_ui": { "page": "popup.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Tesla voorraad-alarm", "default_icon": { "16": "icon16.png", "48": "icon48.png" } },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}
