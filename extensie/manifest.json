@@ -3,6 +3,7 @@
   "name": "Tesla voorraad-alarm",
   "version": "5.16",
   "description": "Houdt de Tesla-voorraad in Nederland (Model Y, nieuw en occasions) in de gaten en stuurt een ntfy-push bij een auto die aan jouw eisen voldoet.",
+  "homepage_url": "https://github.com/bmonninkhof/nl.nobrainer.teslawatch",
   "permissions": ["alarms", "storage", "scripting"],
   "host_permissions": ["https://www.tesla.com/*", "https://ntfy.sh/*"],
   "options_ui": { "page": "popup.html", "open_in_tab": true },

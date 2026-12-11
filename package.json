@@ -6,5 +6,10 @@
   "scripts": {
     "test": "node tests/alles.js"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bmonninkhof/nl.nobrainer.teslawatch.git"
+  },
+  "homepage": "https://github.com/bmonninkhof/nl.nobrainer.teslawatch"
 }
